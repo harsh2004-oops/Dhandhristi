@@ -81,49 +81,9 @@ DhanDrishti is a modern enterprise management platform designed for retail, whol
 
 ---
 
-## 🚀 Getting Started
-
-### 1. Database Setup
-Create a MySQL database named `dhandhristi`:
-```sql
-CREATE DATABASE dhandhristi;
-```
-Verify `backend/src/main/resources/application.properties` credentials:
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/dhandhristi
-spring.datasource.username=root
-spring.datasource.password=root
-```
-
-### 2. Run Backend (Spring Boot)
-```bash
-cd backend
-./mvnw spring-boot:run
-```
-Backend runs on `http://localhost:8080`.
-
-### 3. Run AI OCR Microservice (FastAPI)
-```bash
-cd ocr-service
-# Activate virtual environment if configured
-./venv/Scripts/activate
-uvicorn main:app --reload --port 8000
-```
-OCR service runs on `http://127.0.0.1:8000`.
-
-### 4. Run Frontend (React + Vite)
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Frontend runs on `http://localhost:5173`.
-
----
-
 ## 👥 Project Team & Modules
 
-- **Member 1 (Backend & DB Architect):** Spring Boot Architecture, MySQL Relational Schema, Atomic Transaction Management, REST APIs.
-- **Member 2 (Frontend & UI/UX Lead):** React 19 Dashboard, Client-Side State Management, Axios Integration, Form Validation.
-- **Member 3 (AI / OCR Engineer):** Python FastAPI OCR Microservice, PaddleOCR Integration, Regex Extraction Parser, Verification UI.
-- **Member 4 (Insights & Financial Analytics):** Business Intelligence Algorithms, Weighted Average COGS, Profit/Loss Modeling, Reports & Charts.
+- **Harsh (Backend & DB Architect):** Spring Boot Architecture, MySQL Relational Schema, Atomic Transaction Management, REST APIs.
+- **Yash (Frontend & UI/UX Lead):** React 19 Dashboard, Client-Side State Management, Axios Integration, Form Validation.
+- **Ram (AI / OCR Engineer):** Python FastAPI OCR Microservice, PaddleOCR Integration, Regex Extraction Parser, Verification UI.
+- **Prince (Insights & Financial Analytics):** Business Intelligence Algorithms, Weighted Average COGS, Profit/Loss Modeling, Reports & Charts.
