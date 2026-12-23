@@ -119,8 +119,7 @@ The Spring Boot application acts as the central business layer, handling applica
 | Tools | Git, GitHub, Maven, Postman, VS Code |
 
 ## Project Structure
-Project Structure
-
+```text
 DhanDrishti/
 │
 ├── backend/
@@ -145,6 +144,7 @@ DhanDrishti/
 │   └── requirements.txt
 │
 └── README.md
+```
 
 ## Getting Started
 
@@ -192,11 +192,14 @@ OCR service URL: `http://localhost:8000`
 
 ## Team Contributions
 DhanDrishti was developed collaboratively, with responsibilities divided across application development and specialized modules.
-| Team Member | Contribution |
+
+| Team Member      | Contribution                                                                                                                         |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | **Harsh Sharma** | Full Stack Development – React frontend, Spring Boot backend, MySQL database design, REST API development and transaction management |
-| **Yash** | UI/UX design and frontend experience contribution |
-| **Ram** | AI/OCR engineering – Python FastAPI, PaddleOCR and invoice extraction |
-| **Prince** | Business insights, financial analytics, COGS and profit/loss reporting |
+| **Yash**         | UI/UX design and frontend experience contribution                                                                                    |
+| **Ram**          | AI/OCR engineering – Python FastAPI, PaddleOCR and invoice extraction                                                                |
+| **Prince**       | Business insights, financial analytics, COGS and profit/loss reporting                                                               |
+
 
 ## Future Enhancements
 - Machine-learning-based product demand forecasting.
