@@ -1,221 +1,136 @@
-# DhanDrishti – Intelligent Business Management & Inventory Analytics Platform
+# DhanDrishti (धन दृष्टि)
 
-**A full-stack business management platform built to simplify inventory, sales, purchases, expenses and financial reporting for small clothing retailers.**
-
-DhanDrishti is an academic team project designed to help small clothing retailers manage their daily business operations through a centralized digital platform.
-
-The application combines a React-based frontend, Java Spring Boot backend and MySQL database to provide an integrated solution for inventory management, sales and purchase tracking, customer and supplier management, and financial reporting.
-
-It also integrates a Python-based OCR microservice to digitize invoices and reduce manual data entry.
+### Inventory, Financial Accounting & Invoice OCR Platform for Small Retailers
+DhanDrishti is an **academic team project** (2 members) that helps small and medium retail businesses, such as clothing retailers, manage daily operations from one place: stock, sales, purchases, customers, suppliers, expenses and financial reports. It also includes a Python-based OCR service that reads invoice images and PDFs to reduce manual data entry.
 
 ## Key Features
 
-- **Inventory Management:** Track product availability, automatically update stock after sales and purchases, and generate low-stock alerts.
-- **Sales Management:** Record sales transactions, associate customers with orders and validate stock availability before processing transactions.
-- **Purchase Management:** Manage purchase records, supplier details and automatic inventory updates.
-- **Customer & Supplier Management:** Maintain centralized customer and supplier records.
-- **Expense Management:** Record and categorize operating expenses such as rent, utilities, logistics and maintenance.
-- **Financial Reporting:** Calculate Cost of Goods Sold (COGS), gross profit and net profit using business transaction data.
-- **Business Insights:** Analyse sales trends, identify non-moving products and monitor inventory performance.
-- **Invoice OCR Integration:** Upload invoice images and PDFs, extract structured information using PaddleOCR and review extracted data before saving it.
+**Inventory Management**
+- Real-time stock tracking.
+- Automatic stock deduction on sales and increment on purchases (atomic updates).
+- Low-stock alerts (default threshold: 10 units).
 
-## My Technical Contributions
+**Sales & Purchases**
+- Record sales and link them to customers, with stock validation before a sale is saved.
+- Record purchases linked to suppliers.
+- Transaction rollback if an operation fails, so data stays consistent.
 
-I worked as the **Full Stack Developer** on DhanDrishti, taking ownership of the frontend, backend and database implementation.
+**Customer & Supplier Management**
+- Central records for customers and suppliers.
 
-### 1. Backend Development – Java & Spring Boot
+**Expense Management**
+- Categorised operating expenses (rent, utilities, logistics, maintenance).
 
-- Developed the Spring Boot backend with 8 controllers and 31 REST API endpoints.
-- Implemented RESTful APIs for inventory, sales, purchases, customers, suppliers and expense management.
-- Developed business logic for sales and purchase workflows.
-- Implemented transactional stock updates with automatic deduction and increment.
-- Used transaction rollback to maintain database consistency when operations fail.
-- Implemented backend calculations for COGS and profit reporting.
+**Financial Reports & Insights**
+- Weighted-average Cost of Goods Sold (COGS).
+- Gross profit and net profit calculation.
+- Dead-stock detection (products with no sales).
+- 12-month sales trend charts.
 
-### 2. Frontend Development – React
-
-- Developed the React 19 frontend using Vite.
-- Built application components and integrated frontend workflows with Spring Boot REST APIs using Axios.
-- Implemented data-driven dashboards and business management interfaces.
-- Connected frontend modules with backend services for sales, purchases, inventory and expense operations.
-- Integrated application data and reporting functionality into the user interface.
-
-### 3. Database Development – MySQL
-
-- Designed and implemented the MySQL relational database schema.
-- Created and mapped entities using Spring Data JPA and Hibernate.
-- Managed relationships between products, inventory, sales, purchases, customers, suppliers and expenses.
-- Implemented database persistence through repository-based operations.
-- Maintained data consistency across transactional business workflows.
-
-## Technical Highlights
-
-| Component | Implementation |
-|---|---|
-| Frontend | React 19, Vite, Axios |
-| Backend | Java 21, Spring Boot |
-| API Development | 31 REST endpoints |
-| Controllers | 8 Spring Boot controllers |
-| Database | MySQL 8.x |
-| ORM | Spring Data JPA, Hibernate |
-| Transaction Management | Atomic stock updates and rollback |
-| Reporting | COGS and profit calculations |
-| External Integration | Python FastAPI OCR service |
+**Invoice OCR**
+- Upload invoice images or PDFs and extract structured data with PaddleOCR.
+- Review and correct the extracted data before saving.
 
 ## System Architecture
 
-             FRONTEND
-          React 19 + Vite
-                 |
-              Axios
-                 |
-             REST APIs
-                 |
-                 v
-             BACKEND
-        Java 21 + Spring Boot
-                 |
-          Business Logic
-                 |
-       +---------+---------+
-       |                   |
-   Controllers          Services
-       |                   |
-       +---------+---------+
-                 |
-           Repositories
-                 |
-          JPA / Hibernate
-                 |
-                 v
-             DATABASE
-              MySQL
-                 |
-       Business Transactions
+```mermaid
+flowchart TD
+    A["React 19 + Vite<br/>(Axios, Recharts)"] -->|REST / JSON| B["Spring Boot Backend<br/>Controllers → Services → Repositories"]
+    B -->|Spring Data JPA / Hibernate| C[("MySQL 8")]
+    A -->|Invoice upload| D["OCR Service<br/>Python FastAPI + PaddleOCR"]
+```
 
+## Tech Stack
 
-         OCR INTEGRATION
-                 |
-                 v
-          Python FastAPI
-                 |
-             PaddleOCR
-                 |
-        Invoice Extraction
-
-The Spring Boot application acts as the central business layer, handling application logic, REST API requests, database operations and communication with the OCR service.
-
-## Technology Stack
-| Category | Technologies |
+| Layer | Technologies |
 |---|---|
-| Languages | Java, JavaScript, SQL, Python |
-| Frontend | React 19, Vite, Axios, Lucide React, Recharts |
-| Backend | Java 21, Spring Boot |
-| ORM & Persistence | Spring Data JPA, Hibernate |
-| Database | MySQL 8.x |
-| API Architecture | REST APIs, JSON |
-| OCR Integration | Python, FastAPI, PaddleOCR |
-| PDF Processing | PyPDFium2 |
-| Tools | Git, GitHub, Maven, Postman, VS Code |
+| Frontend | React 19, Vite, Axios, Lucide React, Recharts, CSS |
+| Backend | Java 21, Spring Boot, Spring Data JPA, Hibernate, Maven |
+| Database | MySQL 8 |
+| OCR Service | Python 3, FastAPI, Uvicorn, PaddleOCR, PyPDFium2, Pillow |
+| Tools | Git, GitHub, Postman, VS Code |
+
+## Backend at a Glance
+- **8 controllers** exposing **31 REST endpoints** for products and inventory, sales, purchases, customers, suppliers, expenses and financial reports.
+- **6 JPA entities** mapped with Hibernate, with relationships across inventory, sales, purchases, customers, suppliers and expenses.
+- **Transactional stock updates** with automatic rollback on failure.
+- Layered structure: `controller` → `service` → `repository` → `entity`.
 
 ## Project Structure
 ```text
 DhanDrishti/
-│
-├── backend/
-│   ├── src/main/java/
-│   │   └── com/dhandhristi/
-│   │       ├── controller/
-│   │       ├── service/
-│   │       ├── repository/
-│   │       ├── entity/
-│   │       └── config/
-│   │
-│   ├── src/main/resources/
-│   └── pom.xml
-│
-├── frontend/
-│   ├── src/
-│   ├── components/
-│   └── package.json
-│
-├── ocr-service/
-│   ├── main.py
-│   └── requirements.txt
-│
+├── backend/        Spring Boot application (Java 21, Maven)
+├── frontend/       React 19 + Vite application
+├── ocr-service/    Python FastAPI OCR service
 └── README.md
 ```
-
 ## Getting Started
 
 ### Prerequisites
 - Java 21
-- Maven
-- MySQL 8.x
-- Node.js and npm
-- Python 3.x
+- Node.js 18+ and npm
+- MySQL 8
+- Python 3.x (for the OCR service)
 
-### 1. Clone the Repository
+### 1. Clone the repository
 ```bash
 git clone https://github.com/harsh2004-oops/Dhandhristi.git
 cd Dhandhristi
 ```
 
-### 2. Configure MySQL
- sql
+### 2. Set up the database
+```sql
 CREATE DATABASE dhandhristi;
+```
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/dhandhristi
+spring.datasource.username=YOUR_DB_USER
+spring.datasource.password=YOUR_DB_PASSWORD
+```
 
-Configure database credentials in the backend `application.properties` file.
-
-### 3. Start the Spring Boot Backend
-
+### 3. Run the backend
+```bash
 cd backend
-mvn spring-boot:run
+./mvnw spring-boot:run
+```
+The backend runs on `http://localhost:8080`.
 
-Backend URL: `http://localhost:8080`
-
-### 4. Start the React Frontend
-
+### 4. Run the frontend
+```bash
 cd frontend
 npm install
 npm run dev
+```
+The frontend runs on `http://localhost:5173`.
 
-Frontend URL: `http://localhost:5173`
-
-### 5. Start the OCR Microservice
-
+### 5. Run the OCR service (optional)
+```bash
 cd ocr-service
+python -m venv venv
+# Windows: venv\Scripts\activate    |    macOS/Linux: source venv/bin/activate
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
+```
+The OCR service runs on `http://localhost:8000`.
 
-OCR service URL: `http://localhost:8000`
+## Team & Contributions
 
-## Team Contributions
-DhanDrishti was developed collaboratively, with responsibilities divided across application development and specialized modules.
-
-| Team Member      | Contribution                                                                                                                         |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| **Harsh Sharma** | Full Stack Development – React frontend, Spring Boot backend, MySQL database design, REST API development and transaction management |
-| **Yash**         | UI/UX design and frontend experience contribution                                                                                    |
-| **Ram**          | AI/OCR engineering – Python FastAPI, PaddleOCR and invoice extraction                                                                |
-| **Prince**       | Business insights, financial analytics, COGS and profit/loss reporting                                                               |
-
+| Team Member | Contribution |
+|---|---|
+| **Harsh Sharma** | Spring Boot backend and REST APIs, MySQL schema and JPA entities, transaction management, COGS and profit reporting, React components and logic, frontend–backend API integration |
+| **Ram** | Python FastAPI OCR service (PaddleOCR, invoice extraction) and visual design / CSS styling |
 
 ## Future Enhancements
-- Machine-learning-based product demand forecasting.
+- Machine-learning-based demand forecasting.
 - Size- and colour-level inventory analytics.
 - Seasonal demand analysis.
 - Customer segmentation and retention recommendations.
-- Explainable AI-driven inventory recommendations.
 - Multi-store inventory management.
-- Improved OCR support for regional languages and different invoice formats.
+- Better OCR support for regional languages and more invoice formats.
 
 ## Project Information
-- **Project Type:** Academic Team Project
-- **Domain:** Retail Management & Business Analytics
-- **My Role:** Full Stack Developer
-- **Backend:** Java, Spring Boot
+- **Type:** Academic team project (2 members)
+- **Domain:** Retail management and business analytics
+- **Backend:** Java, Spring Boot, Spring Data JPA, Hibernate
 - **Frontend:** React.js
 - **Database:** MySQL
----
-**DhanDrishti demonstrates my experience in building a full-stack business application, from designing relational databases and developing RESTful backend services to building and integrating a React frontend.**
